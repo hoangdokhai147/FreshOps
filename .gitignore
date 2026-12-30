@@ -2,8 +2,8 @@ docs/
 
 CLAUDE.md
 # Dữ liệu và kết quả nặng
-data/
-mlruns/
+/data/
+/mlruns/
 
 # Python
 .venv/
