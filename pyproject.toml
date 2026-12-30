@@ -1,0 +1,42 @@
+[project]
+name = "freshops"
+version = "0.1.0"
+description = "Ước lượng nhu cầu bị che khuất khi hết hàng và đề xuất lượng đặt hàng tươi"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=1.1",
+    "huggingface-hub>=0.26",
+    "matplotlib>=3.9",
+    "polars>=1.20",
+    "pyarrow>=18",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29",
+    "pre-commit>=4.0",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/freshops"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "data: cần dữ liệu thật trong data/raw (chạy bằng `make test-data`, không chạy trên CI)",
+]
