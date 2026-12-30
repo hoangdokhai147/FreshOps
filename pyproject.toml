@@ -30,9 +30,12 @@ packages = ["src/freshops"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+# Khai báo rõ: nếu để ruff tự đoán, nó dựa vào tên thư mục gốc, nên CI xếp import khác máy local.
+known-first-party = ["freshops"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
